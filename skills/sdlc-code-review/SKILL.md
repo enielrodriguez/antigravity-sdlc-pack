@@ -13,7 +13,7 @@ Determine the review target first using `git status` and `git branch --show-curr
 Review changes along five critical dimensions:
 1. **Architecture & Boundaries**: Does this change violate layer separation or introduce cyclic dependencies?
 2. **Reliability & Edge Cases**: Are nullability, network timeouts, error handling, and resource leaks handled?
-3. **Security**: Are inputs validated/sanitized? Are secrets or sensitive data exposed in logs?
+3. **Security**: Are external boundaries enforcing AuthN → AuthZ (including object/tenant ownership) → strict input validation before business logic? Do error paths fail closed without leaking secrets, PII, or stack traces?
 4. **Performance**: Are there unnecessary allocations, N+1 query patterns, or unindexed lookups?
 5. **Test Completeness**: Are edge cases and failure paths tested?
 

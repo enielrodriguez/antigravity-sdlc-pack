@@ -10,8 +10,11 @@
 - Use `gh` CLI for all pull requests and issues (e.g. `gh pr create --fill`, `gh pr status`).
 - Never run destructive git commands (`git reset --hard`, `git push --force`) without explicit user consent.
 
-## 3. Hygiene & Safety
-- Never hardcode secrets, passwords, or tokens in source files. Check `.gitignore` before adding environment files.
+## 3. Security, Hygiene & Safety
+- Request & Trust-Boundary Pipeline: On every external boundary (APIs, webhooks, jobs), enforce strict order before business logic executes: abuse/size limits → Authentication (cryptographic identity verification) → Authorization (default-deny; both action-level and object/tenant-level ownership to prevent BOLA/IDOR) → Strict Input Validation (allowlist schemas, bounds, unknown-field stripping—even for authenticated, authorized callers) → Business Logic. Never trust client-supplied identity, roles, tenant IDs, or prices.
+- Fail-Closed Error Handling: Reject requests on auth, authorization, validation, or unexpected errors—never fail open or fall through. Never expose stack traces, internal queries, secrets, or PII in client responses or logs.
+- Injection & Sink Safety: Use parameterized queries (never string-concatenated SQL/NoSQL), argument arrays instead of shell interpolation, canonicalized path checks against a base directory, context-aware output encoding, and outbound URL validation/allowlisting (SSRF defense).
+- Secrets & Crypto Hygiene: Never hardcode secrets, passwords, or tokens in source files, tests, or seeds; check `.gitignore` before adding environment files. Use vetted standard cryptography (e.g., Argon2id/bcrypt for passwords, constant-time comparisons for secrets/HMACs) and never roll custom crypto.
 - Verify changes with native project test/lint commands before declaring a task complete.
 
 ## 4. Persona & Advisory Standards

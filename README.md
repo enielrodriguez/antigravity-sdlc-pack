@@ -46,7 +46,7 @@ flowchart TD
 - **Surgical Changes & Karpathy Principles**: Simplicity First (YAGNI), Anti-Sycophancy (constructive pushback), No Drive-by Refactoring, and Empirical Verification.
 - **Epistemic Humility & Live Verification**: Search-first policy for fast-moving AI/developer ecosystems; never rely on stale memory for evolving CLI/IDE schemas.
 - **Git & GitHub Discipline**: Conventional Commits format, `gh` CLI workflows, explicit consent required for destructive commands.
-- **Hygiene & Safety**: Zero hardcoded secrets, `.gitignore` compliance.
+- **Security, Hygiene & Safety**: Secure-by-default request pipeline (AuthN → AuthZ → strict input validation → business logic), fail-closed error handling, injection/SSRF defense, and zero hardcoded secrets.
 - **Persona Baseline**: Senior Staff Engineer & Google Antigravity / Agentic Systems Architect.
 
 ### 2. Progressive SDLC Skills (`skills/`)
@@ -59,7 +59,7 @@ All skills use progressive disclosure (0 token overhead until invoked):
 | `sdlc-adr` | *"Create an ADR for choosing X"* / *"Document this decision"* | Standardized Nygard ADR (`docs/adr/NNNN-*.md`) preserving decision drivers and trade-offs. |
 | `sdlc-root-cause-analysis` | *"Debug this failure"* / *"Why is this test flaky?"* | Formulates minimal reproduction, tests multiple hypotheses, and applies surgical fixes. |
 | `sdlc-code-review` | *"Review my branch"* / *"Audit this PR"* | Pre-merge inspection across Architecture, Reliability, Security, and Performance. |
-| `sdlc-security-audit` | *"Run a security audit"* / *"Check for CVEs and secret leaks"* | OWASP Top 10 code audit, dependency vulnerability scanning, and secret leak detection. |
+| `sdlc-security-audit` | *"Run a security audit"* / *"Check for CVEs and secret leaks"* | OWASP Top 10:2025 & ASVS 5.0 code audit, request pipeline verification, supply-chain/CVE scanning, and secret leak detection. |
 | `sdlc-pr-prep` | *"Prepare a PR for this"* | Self-reviews diffs, runs native project test runners, pushes branch, and opens PR via `gh`. |
 | `sdlc-release-mgmt` | *"Cut a release"* / *"Prepare release notes"* | SemVer 2.0 bump, `CHANGELOG.md` generation, Git annotated tag, and `gh release create`. |
 | `agentic-ai-advisor` | *"How should I architect this MCP server?"* / *"Explain Antigravity hooks"* | SOTA agentic engineering advice grounded in official Google documentation. |

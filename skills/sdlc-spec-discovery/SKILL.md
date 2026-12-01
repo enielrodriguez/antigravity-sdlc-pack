@@ -42,7 +42,7 @@ Produce clear visual architectures using Mermaid syntax:
 3. **Non-Functional Requirements**:
    - Latency tolerances and throughput expectations.
    - Persistence and storage boundaries.
-   - Authentication, authorization, and secret handling.
+   - Trust boundaries, authentication/authorization model (action & object/tenant ownership), input validation contracts, and secret handling.
 
 ---
 
