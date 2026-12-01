@@ -43,6 +43,7 @@ Produce clear visual architectures using Mermaid syntax:
    - Latency tolerances and throughput expectations.
    - Persistence and storage boundaries.
    - Trust boundaries, authentication/authorization model (action & object/tenant ownership), input validation contracts, and secret handling.
+   - Observability & operability (for services/APIs): liveness/readiness health checks, graceful shutdown, structured logging with correlation IDs, core metrics/SLIs, alerting, and rollback strategy.
 
 ---
 
